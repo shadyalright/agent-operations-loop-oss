@@ -39,7 +39,7 @@ Python 3과 Git이 필요합니다. 비공개 저장소에 접근 가능한 GitH
 
 ```sh
 gh repo clone shadyalright/agent-operations-loop /separate/path/agent-operations-loop
-git -C /separate/path/agent-operations-loop checkout v0.1.0
+git -C /separate/path/agent-operations-loop checkout v0.1.1
 python3 /separate/path/agent-operations-loop/install.py plan --target /path/to/business
 python3 /separate/path/agent-operations-loop/install.py install --target /path/to/business
 python3 /separate/path/agent-operations-loop/install.py check --target /path/to/business
@@ -64,7 +64,7 @@ python3 /separate/path/agent-operations-loop/install.py check --target /path/to/
 ## 다른 프로젝트 에이전트에게 전달할 요청
 
 ```text
-https://github.com/shadyalright/agent-operations-loop 의 v0.1.0을
+https://github.com/shadyalright/agent-operations-loop 의 v0.1.1을
 현재 사업 프로젝트와 별도의 폴더에 받아 INSTALL.md를 읽고 설치해줘.
 
 기존 AGENTS.md와 업무 규칙을 먼저 확인하고 충돌을 정리해줘.
@@ -88,3 +88,7 @@ https://github.com/shadyalright/agent-operations-loop 의 v0.1.0을
 - Linux/NAS에 의존적인 코드는 두지 않았지만, 이번 검증은 macOS에서 수행했습니다. NAS의 Python·파일 권한·GJC 진입 지침 로딩은 그 환경에서 확인해야 합니다.
 
 업데이트는 검토한 버전을 명시적으로 설치합니다. 각 사업 프로젝트가 GitHub의 변경을 자동으로 받아 운영에 적용하지 않습니다.
+
+## 새 서버와 NAS 준비
+
+설치 전에 [SERVER_SETUP.md](SERVER_SETUP.md)를 확인하세요. GitHub 접근과 모델 로그인, NAS 실행 환경, 사업별 도구 연결, Memory의 선택적 역할, 새 세션 평가, 업데이트·복구를 함께 설명합니다. 문서 설치만으로 사업 데이터나 예약 작업이 연결되지는 않습니다.

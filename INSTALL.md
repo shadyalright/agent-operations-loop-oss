@@ -1,5 +1,7 @@
 # 설치와 업데이트
 
+새 서버·Synology NAS의 프로그램 설치, 모델 로그인, Memory와 사업 도구 연결은 [SERVER_SETUP.md](SERVER_SETUP.md)를 먼저 확인하세요.
+
 ## 설치 전 확인
 
 1. 설치할 버전의 코드와 문서를 확인합니다. 비공개 저장소 접근 권한과 Python 3이 필요합니다.
@@ -13,7 +15,7 @@
 
 ```sh
 gh repo clone shadyalright/agent-operations-loop /separate/path/agent-operations-loop
-git -C /separate/path/agent-operations-loop checkout v0.1.0
+git -C /separate/path/agent-operations-loop checkout v0.1.1
 python3 /separate/path/agent-operations-loop/install.py --help
 python3 /separate/path/agent-operations-loop/install.py plan --target /path/to/business
 python3 /separate/path/agent-operations-loop/install.py install --target /path/to/business
@@ -64,3 +66,11 @@ python3 /separate/path/agent-operations-loop/install.py check --target /path/to/
 심볼릭 링크·기존 내용 충돌 검사와 파일 교체 직전 재조회는 사고 방지를 위한 것입니다. 악의적인 동시 파일 조작을 막는 보안 경계나 샌드박스를 제공하지 않습니다. 설치 중 관리 파일을 다른 프로세스에서 동시에 편집하지 마세요.
 
 이 도구는 전역 GJC/Codex 설정, `.gjc`, Memory, Skill 등록, `.env` 파일, 운영 DB, 외부 서비스에 접근하거나 이를 변경하지 않습니다.
+
+## 복구와 제거
+
+설치 전에 대상의 `AGENTS.md`, `docs/agent-ops/manifest.json`, `docs/agent-ops/core/`와 사업별 `docs/agent-ops/project.md`를 경로별로 백업하고 설치 버전을 기록합니다. Git을 이용한다면 이 작업과 관련된 경로만 선택합니다.
+
+자동 롤백·강제 덮어쓰기·제거 명령은 없습니다. 실패 후에는 먼저 `check`와 실제 파일을 확인하고, 이번 설치가 바꾼 경로만 해당 백업과 비교해 복구합니다. 그 사이 생긴 사용자 변경을 덮어쓰지 않습니다. 낮은 버전으로 `install`하는 방식의 되돌리기는 거부됩니다.
+
+제거가 필요하면 기존 파일을 백업한 뒤 `AGENTS.md`의 Agent Operations Loop 관리 블록과 이 설치가 소유한 `docs/agent-ops/core/`, `docs/agent-ops/manifest.json`만 검토하여 제거합니다. 블록 바깥의 기존 지침과 사업 소유 `project.md`는 보존합니다. `docs/agent-ops` 폴더 전체나 프로젝트 전체를 일괄 삭제하지 않습니다. 제거 후 새 세션에서 남아 있는 지침과 연결 문서를 확인합니다.
