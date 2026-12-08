@@ -1,5 +1,7 @@
 # Agent Operations Loop
 
+[English](README.en.md) · [MIT 라이선스](LICENSE)
+
 한 명의 운영자가 자연어로 반복 업무를 요청하고, 확인된 실수를 공통 절차·도구·검증 사례에 반영하기 위한 프로젝트 설치 패키지입니다. 쇼핑몰, 사업 관리, 서평단 운영처럼 업무 분야가 달라도 같은 실행·개선 흐름을 사용할 수 있습니다.
 
 이 저장소에는 **설치 대상 프로젝트에서 읽을 `AGENTS.md` 전문**, 실행·개선·평가 절차, 프로젝트 연결 양식, 설치 도구가 들어 있습니다. 문서를 설치하는 것과 에이전트의 실제 준수·운영 도구의 실행 강제를 구분합니다.
@@ -16,6 +18,10 @@ flowchart TD
     H --> I[검증된 버전을 다음 업무에 적용]
     I --> B
 ```
+
+## 1분 데모
+
+이 저장소를 복제한 뒤 `python3 examples/quickstart.py`를 실행하세요. 임시 가상 프로젝트에서 계획이 파일을 바꾸지 않는지, 기존 지침을 보존하는지, 수동 수정된 관리 파일을 덮어쓰지 않는지 확인합니다. 모델 로그인, API 키, 실제 업무 데이터, 외부 패키지는 필요 없습니다.
 
 ## 포함된 파일
 
@@ -35,11 +41,11 @@ flowchart TD
 
 ## 설치
 
-Python 3과 Git이 필요합니다. 비공개 저장소에 접근 가능한 GitHub 인증도 필요합니다. 아래 `/separate/path`와 `/path/to/business`는 실제 경로로 바꾸세요. 패키지 원본과 업무 프로젝트는 서로 포함되지 않는 별도 폴더에 둡니다.
+Python 3.9 이상과 Git이 필요합니다. 아래 `/separate/path`와 `/path/to/business`는 실제 경로로 바꾸세요. 패키지 원본과 업무 프로젝트는 서로 포함되지 않는 별도 폴더에 둡니다.
 
 ```sh
-gh repo clone shadyalright/agent-operations-loop /separate/path/agent-operations-loop
-git -C /separate/path/agent-operations-loop checkout v0.1.1
+git clone https://github.com/shadyalright/agent-operations-loop-oss.git /separate/path/agent-operations-loop
+git -C /separate/path/agent-operations-loop checkout v0.2.0
 python3 /separate/path/agent-operations-loop/install.py plan --target /path/to/business
 python3 /separate/path/agent-operations-loop/install.py install --target /path/to/business
 python3 /separate/path/agent-operations-loop/install.py check --target /path/to/business
@@ -64,7 +70,7 @@ python3 /separate/path/agent-operations-loop/install.py check --target /path/to/
 ## 다른 프로젝트 에이전트에게 전달할 요청
 
 ```text
-https://github.com/shadyalright/agent-operations-loop 의 v0.1.1을
+https://github.com/shadyalright/agent-operations-loop-oss 의 v0.2.0을
 현재 사업 프로젝트와 별도의 폴더에 받아 INSTALL.md를 읽고 설치해줘.
 
 기존 AGENTS.md와 업무 규칙을 먼저 확인하고 충돌을 정리해줘.

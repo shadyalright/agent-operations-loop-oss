@@ -4,18 +4,18 @@
 
 ## 설치 전 확인
 
-1. 설치할 버전의 코드와 문서를 확인합니다. 비공개 저장소 접근 권한과 Python 3이 필요합니다.
+1. 설치할 버전의 코드와 문서를 확인합니다. Git과 Python 3.9 이상이 필요합니다. 실제 프로젝트에 설치하기 전에 `python3 examples/quickstart.py`로 동작을 확인할 수 있습니다.
 2. 현재 사업 프로젝트의 `AGENTS.md`와 관련 규칙을 읽고, 공통 규칙과 충돌하는지 확인합니다. 설치 도구는 의미상 충돌을 판정하지 않습니다.
 3. 대상 프로젝트에서 바뀔 파일의 현재 상태를 Git 커밋 또는 별도 백업으로 보관합니다. 무관한 변경을 함께 커밋하지 않습니다.
 4. 패키지 원본과 설치 대상은 서로 포함되지 않는 별도 폴더로 둡니다. 대상 프로젝트는 이미 존재해야 합니다. 심볼릭 링크를 경유하는 대상·관리 경로는 허용하지 않습니다.
 
 ## 계획 → 설치 → 검사
 
-아래 경로를 환경에 맞게 바꿉니다. `gh` 대신 인증된 `git clone`을 사용해도 됩니다.
+아래 경로를 환경에 맞게 바꿉니다. 먼저 공개 저장소를 복제합니다.
 
 ```sh
-gh repo clone shadyalright/agent-operations-loop /separate/path/agent-operations-loop
-git -C /separate/path/agent-operations-loop checkout v0.1.1
+git clone https://github.com/shadyalright/agent-operations-loop-oss.git /separate/path/agent-operations-loop
+git -C /separate/path/agent-operations-loop checkout v0.2.0
 python3 /separate/path/agent-operations-loop/install.py --help
 python3 /separate/path/agent-operations-loop/install.py plan --target /path/to/business
 python3 /separate/path/agent-operations-loop/install.py install --target /path/to/business
